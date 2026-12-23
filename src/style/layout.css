@@ -1,0 +1,71 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+.header .navlist ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 1rem;
+    gap: 1em;
+}
+.header .navlist ul .nav-link {
+    color: rgb(89, 88, 88);
+    text-decoration: none;
+    font-size: 1rem;
+    padding: 10px;
+    border-radius: 20px;
+    position: relative;
+    z-index: 1;
+}
+.header .navlist ul .nav-link::before {
+    content: "";
+    top: 0;
+    left: 0;
+    position: absolute;
+    width: 0%;
+    height: 100%;
+    border-bottom: 3px solid rgb(156, 7, 7);
+    z-index: -1;
+    transition: 300ms ease-in-out;
+}
+.header .navlist ul .nav-link:hover::before {
+    width: 100%;
+}
+.header p {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    gap: 0.5rem;
+}
+.header p svg {
+    height: 1rem;
+}
+.header p:nth-of-type(1) svg {
+    background: rgb(128, 6, 6);
+    color: aliceblue;
+    width: 1.2rem;
+    height: 1.2rem;
+    padding: 0.55rem;
+    border-radius: 10px;
+    box-sizing: content-box;
+}
+.header p:nth-of-type(1) svg path {
+    color: aliceblue;
+}
+
+@media (width <= 768px) {
+    .header .navlist ul {
+        display: none;
+    }
+    .header p:nth-of-type(2) {
+        display: none;
+    }
+}
