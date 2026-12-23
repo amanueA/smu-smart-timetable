@@ -1,8 +1,8 @@
-export default function About() {
+export default function Settings() {
     return (
         <>
             <div>
-                <p>hello from about </p>
+                <p>hello from Settings </p>
             </div>
         </>
     );
