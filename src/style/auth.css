@@ -1,0 +1,147 @@
+.authmain {
+    height: 100vh;
+    max-height: 100vh;
+    width: 100vw;
+
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    position: relative;
+    justify-content: center;
+    padding: 2rem;
+    .auth {
+        background: linear-gradient(45deg, rgb(107, 0, 0), rgb(77, 0, 0));
+        padding: 1rem;
+        border-radius: 8px;
+        width: 100%;
+        max-width: 30rem;
+        display: none;
+
+        transition: 0.5 ease-in-out;
+        box-shadow: 0px 0px 15px rgba(27, 0, 0, 0.521);
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            gap: 1rem;
+
+            color: rgb(255, 235, 235);
+            width: 100%;
+
+            form {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                width: 100%;
+                gap: 1rem;
+                label {
+                    font-size: 1.2rem;
+                }
+
+                input {
+                    width: 100%;
+                    background: rgb(255, 235, 235);
+                    border: none;
+                    padding: 0.5rem;
+                    border-radius: 8px;
+                    color: rgb(53, 0, 0);
+                    outline: none;
+                    font-weight: 600;
+                    font-size: 16px;
+                }
+                button {
+                    width: 100%;
+                    border: none;
+
+                    border-radius: 8px;
+                    font-weight: 600;
+                    font-size: 16px;
+                    height: 2.5rem;
+                    background: rgb(255, 166, 115);
+                    color: rgb(22, 0, 0);
+                    transition: 0.5s;
+                }
+                button:hover {
+                    background: rgb(255, 154, 95);
+                }
+            }
+            .switch {
+                width: 100%;
+                font-weight: 600;
+                font-size: 16px;
+                height: 2.5rem;
+                border: none;
+                border-radius: 8px;
+                background: transparent;
+                position: relative;
+                z-index: 1;
+                overflow: hidden;
+                box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.521);
+            }
+            .switch::before {
+                content: "";
+                position: absolute;
+                z-index: -1;
+                width: 150%;
+                aspect-ratio: 1;
+                top: 50%;
+                left: 50%;
+
+                translate: -50% -50%;
+                transform-origin: center;
+                background: linear-gradient(45deg, rgb(19, 0, 0), rgb(163, 0, 0));
+            }
+            .switch:hover::before {
+                animation: gradient-rotate 0.3s ease-in-out forwards;
+            }
+        }
+    }
+    .auth.active {
+        opacity: 1;
+        display: flex;
+    }
+}
+.circle {
+    background: rgba(255, 64, 64, 0.127);
+    left: -25rem;
+    height: 80rem;
+    width: 80rem;
+    border-radius: 50rem;
+    position: absolute;
+    z-index: -1;
+    box-shadow: 0px 0px 15px rgba(27, 0, 0, 0.521);
+}
+.circle.roll-rigth {
+    animation: roll-right 0.5s ease-in-out forwards;
+}
+.circle.roll-left {
+    animation: roll-left 0.5s ease-in-out forwards;
+}
+
+@keyframes roll-right {
+    0% {
+        transform: translateX(-25rem);
+    }
+    100% {
+        transform: translateX(80rem);
+    }
+}
+@keyframes roll-left {
+    0% {
+        transform: translateX(80rem);
+    }
+    100% {
+        transform: translateX(-10rem);
+    }
+}
+
+@keyframes gradient-rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(125deg);
+    }
+}
