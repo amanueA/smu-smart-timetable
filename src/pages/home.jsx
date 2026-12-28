@@ -16,13 +16,17 @@ export default function Home() {
                     </ul>
                 </nav>
             </header>
-            <main>
+            <main className="homemain">
                 <section className="hero">
                     <div className="container">
                         <p className="first-text">smu time table</p>
                         <div className="txt-img-container">
                             <div className="text">
-                                <p>your semister, organaized in one place</p>
+                                <h3>your semister, organaized in one place</h3>
+                                <p>
+                                    Keep your semester organized with smart reminders, exam countdowns, and a
+                                    personalized weekly timetable.
+                                </p>
                             </div>
                             <div className="img"></div>
                         </div>
@@ -30,9 +34,13 @@ export default function Home() {
                             <NavLink className="start-btn" to="auth">
                                 Get Started
                             </NavLink>
+                            <a href="#explore" className="start-btn explore">
+                                Explore
+                            </a>
                         </div>
                     </div>
                 </section>
+
                 <section className="features" id="features">
                     <ul>
                         <li>
