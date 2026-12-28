@@ -2,7 +2,11 @@ import { NavLink } from "react-router";
 import "../style/home.css";
 
 export default function Home() {
+<<<<<<< HEAD
     const navs = ["Features", "Get Started"];
+=======
+    const navs = ["Features", "getStarted"];
+>>>>>>> smuTimetable/main
     return (
         <>
             <header className="header">
@@ -19,10 +23,17 @@ export default function Home() {
             <main className="homemain">
                 <section className="hero">
                     <div className="container">
+<<<<<<< HEAD
                         <p className="first-text">SMU Timetable</p>
                         <div className="txt-img-container">
                             <div className="text">
                                 <h3>your semester, organized in one place</h3>
+=======
+                        <p className="first-text">smu time table</p>
+                        <div className="txt-img-container">
+                            <div className="text">
+                                <h3>your semister, organaized in one place</h3>
+>>>>>>> smuTimetable/main
                                 <p>
                                     Keep your semester organized with smart reminders, exam countdowns, and a
                                     personalized weekly timetable.
@@ -88,7 +99,11 @@ export default function Home() {
                                     clip-rule="evenodd"
                                 />
                             </svg>
+<<<<<<< HEAD
                             Progress Tracker
+=======
+                            proggress tracker
+>>>>>>> smuTimetable/main
                         </li>
                         <li>
                             <svg
