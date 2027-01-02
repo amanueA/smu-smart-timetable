@@ -63,6 +63,10 @@
                     color: rgb(22, 0, 0);
                     transition: 0.5s;
                 }
+                .error {
+                    color: rgb(255, 190, 150);
+                    font-weight: 600;
+                }
                 button:hover {
                     background: rgb(255, 154, 95);
                 }
@@ -75,6 +79,7 @@
                 border: none;
                 border-radius: 8px;
                 background: transparent;
+                color: rgb(255, 235, 235);
                 position: relative;
                 z-index: 1;
                 overflow: hidden;
@@ -113,7 +118,7 @@
     z-index: -1;
     box-shadow: 0px 0px 15px rgba(27, 0, 0, 0.521);
 }
-.circle.roll-rigth {
+.circle.roll-right {
     animation: roll-right 0.5s ease-in-out forwards;
 }
 .circle.roll-left {
@@ -122,7 +127,7 @@
 
 @keyframes roll-right {
     0% {
-        transform: translateX(-25rem);
+        transform: translateX(0);
     }
     100% {
         transform: translateX(80rem);
@@ -133,7 +138,7 @@
         transform: translateX(80rem);
     }
     100% {
-        transform: translateX(-10rem);
+        transform: translateX(0);
     }
 }
 
