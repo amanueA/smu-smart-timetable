@@ -110,13 +110,12 @@
 }
 .circle {
     background: rgba(255, 64, 64, 0.127);
-    left: -25rem;
-    height: 80rem;
-    width: 80rem;
-    border-radius: 50rem;
+    left: calc(55vw - 120vmax);
+    height: 120vmax;
+    width: 120vmax;
+    border-radius: 50%;
     position: absolute;
     z-index: -1;
-    box-shadow: 0px 0px 15px rgba(27, 0, 0, 0.521);
 }
 .circle.roll-right {
     animation: roll-right 0.5s ease-in-out forwards;
@@ -130,12 +129,12 @@
         transform: translateX(0);
     }
     100% {
-        transform: translateX(80rem);
+        transform: translateX(calc(120vmax - 10vw));
     }
 }
 @keyframes roll-left {
     0% {
-        transform: translateX(80rem);
+        transform: translateX(calc(120vmax - 10vw));
     }
     100% {
         transform: translateX(0);
