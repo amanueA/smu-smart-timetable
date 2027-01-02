@@ -1,25 +1,39 @@
-import { Children, createContext, useState } from "react";
+import { useState } from "react";
+import { AuthContext } from "./useauth";
+import { registerUser, verifyUser } from "./userstore";
 
-const AuthContext = createContext(null);
+const SESSION_KEY = "app_user";
 
-export default function AuthProvider() {
-    const [user, setUser] = useState(() => {
-        const userData = localStorage.getItem(userData);
-        return userData ? JSON.parse(userData) : null;
-    });
+function readSession() {
+    try {
+        return JSON.parse(localStorage.getItem(SESSION_KEY));
+    } catch {
+        return null;
+    }
+}
 
-    const login = userData => {
-        // userData can be { name: "Alex", id: "123" } or whatever your form collects
-        localStorage.setItem("app_user", JSON.stringify(userData));
-        setUser(userData);
+export default function AuthProvider({ children }) {
+    const [user, setUser] = useState(readSession);
+
+    const startSession = result => {
+        if (result.user) {
+            localStorage.setItem(SESSION_KEY, JSON.stringify(result.user));
+            setUser(result.user);
+        }
+        return result;
     };
 
+    const register = async (username, password) => startSession(await registerUser(username, password));
+    const login = async (username, password) => startSession(await verifyUser(username, password));
+
     const logout = () => {
-        localStorage.removeItem("app_user");
+        localStorage.removeItem(SESSION_KEY);
         setUser(null);
     };
 
     return (
-        <AuthContext.Provider value={{ user, isAuthenticated: !!user, login, logout }}>{Children}</AuthContext.Provider>
+        <AuthContext.Provider value={{ user, isAuthenticated: !!user, register, login, logout }}>
+            {children}
+        </AuthContext.Provider>
     );
 }
